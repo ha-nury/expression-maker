@@ -1,11 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko" class="h-full bg-slate-900 text-slate-100">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🫪</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🫪</text></svg>">
     <title>누리네 표-정 메이커</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -36,37 +34,31 @@
             width: 6px;
             height: 6px;
         }
-
         ::-webkit-scrollbar-track {
             background: rgba(148, 163, 184, 0.1);
         }
-
         ::-webkit-scrollbar-thumb {
             background: rgba(148, 163, 184, 0.4);
             border-radius: 3px;
         }
-
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(148, 163, 184, 0.6);
         }
-
         .transparent-bg {
             background-color: #f8fafc;
-            background-image:
-                linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
-                linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+            background-image: 
+                linear-gradient(45deg, #e2e8f0 25%, transparent 25%), 
+                linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #e2e8f0 75%), 
                 linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
             background-size: 20px 20px;
             background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
         }
-
         .crop-box {
             border: 2px dashed #3b82f6;
             background: rgba(59, 130, 246, 0.15);
             box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.4);
         }
-
         .crop-handle {
             width: 12px;
             height: 12px;
@@ -75,21 +67,13 @@
             border-radius: 50%;
             position: absolute;
         }
-
-        body.resizing,
-        body.resizing * {
-            cursor: col-resize !important;
-            user-select: none !important;
-        }
-
+        body.resizing, body.resizing * { cursor: col-resize !important; user-select: none !important; }
         #canvas-transform-wrapper {
             will-change: transform;
         }
     </style>
 </head>
-
-<body
-    class="h-full font-sans antialiased flex flex-col overflow-hidden select-none bg-slate-100 text-slate-800 transition-colors duration-200">
+<body class="h-full font-sans antialiased flex flex-col overflow-hidden select-none bg-slate-100 text-slate-800 transition-colors duration-200">
 
     <!-- Header Navigation -->
     <header class="h-14 border-b border-slate-200 bg-white backdrop-blur flex items-center justify-between px-6 z-20">
@@ -100,8 +84,7 @@
             <h1 class="font-bold text-lg tracking-wide text-slate-800">누리네 표-정 메이커</h1>
         </div>
         <div class="flex items-center gap-3">
-            <button id="btn-reset-all"
-                class="text-xs px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 transition flex items-center gap-1.5">
+            <button id="btn-reset-all" class="text-xs px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 transition flex items-center gap-1.5">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 전체 데이터 초기화
             </button>
         </div>
@@ -109,16 +92,14 @@
 
     <!-- Main Workspace -->
     <main class="flex-1 flex overflow-hidden">
-
+        
         <!-- 1. LEFT PANEL: Parts Management & Selection -->
         <section id="panel-left" class="w-80 border-r border-slate-200 bg-slate-50 flex flex-col h-full z-10 shrink-0">
             <!-- Base Image Section -->
             <div class="p-4 border-b border-slate-200 bg-white">
-                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">기본 베이스
-                    일러스트</label>
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">기본 베이스 일러스트</label>
                 <div class="flex items-center gap-2">
-                    <button id="btn-upload-base"
-                        class="flex-1 py-2 px-3 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition shadow-lg shadow-blue-600/20">
+                    <button id="btn-upload-base" class="flex-1 py-2 px-3 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition shadow-lg shadow-blue-600/20">
                         <i data-lucide="upload" class="w-4 h-4"></i> 베이스 불러오기
                     </button>
                     <input type="file" id="input-base-file" accept="image/*" class="hidden" />
@@ -130,20 +111,16 @@
 
             <!-- Categories Tabs -->
             <div class="flex border-b border-slate-200 bg-white p-1 gap-1">
-                <button data-cat="eye"
-                    class="tab-btn flex-1 py-1.5 text-xs font-medium rounded-md text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1 active bg-slate-200 text-blue-600">
+                <button data-cat="eye" class="tab-btn flex-1 py-1.5 text-xs font-medium rounded-md text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1 active bg-slate-200 text-blue-600">
                     <i data-lucide="eye" class="w-4 h-4"></i> 눈
                 </button>
-                <button data-cat="eyebrow"
-                    class="tab-btn flex-1 py-1.5 text-xs font-medium rounded-md text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1">
+                <button data-cat="eyebrow" class="tab-btn flex-1 py-1.5 text-xs font-medium rounded-md text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1">
                     <i data-lucide="minus" class="w-4 h-4"></i> 눈썹
                 </button>
-                <button data-cat="mouth"
-                    class="tab-btn flex-1 py-1.5 text-xs font-medium rounded-md text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1">
+                <button data-cat="mouth" class="tab-btn flex-1 py-1.5 text-xs font-medium rounded-md text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1">
                     <i data-lucide="smile" class="w-4 h-4"></i> 입
                 </button>
-                <button data-cat="extra"
-                    class="tab-btn flex-1 py-1.5 text-xs font-medium rounded-md text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1">
+                <button data-cat="extra" class="tab-btn flex-1 py-1.5 text-xs font-medium rounded-md text-slate-500 hover:text-slate-900 transition flex flex-col items-center gap-1">
                     <i data-lucide="flame" class="w-4 h-4"></i> 감정/기타
                 </button>
             </div>
@@ -151,8 +128,7 @@
             <!-- Category Upload Button -->
             <div class="p-3 border-b border-slate-200 flex items-center justify-between">
                 <span id="current-category-title" class="text-xs font-bold text-slate-700">눈 파츠 목록</span>
-                <button id="btn-upload-part"
-                    class="text-xs py-1.5 px-3 bg-slate-200 hover:bg-slate-300 text-slate-800 border border-slate-300 rounded-md flex items-center gap-1.5 transition">
+                <button id="btn-upload-part" class="text-xs py-1.5 px-3 bg-slate-200 hover:bg-slate-300 text-slate-800 border border-slate-300 rounded-md flex items-center gap-1.5 transition">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i> 파츠 추가
                 </button>
                 <input type="file" id="input-part-file" accept="image/*" multiple class="hidden" />
@@ -169,60 +145,50 @@
                     <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1">
                         <i data-lucide="move" class="w-3.5 h-3.5 text-blue-500"></i> 선택 파츠 위치 미세 조절 (1px)
                     </span>
-                    <button id="btn-reset-part-offset"
-                        class="text-[10px] px-2 py-0.5 bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200 rounded transition">초기화</button>
+                    <button id="btn-reset-part-offset" class="text-[10px] px-2 py-0.5 bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200 rounded transition">초기화</button>
                 </div>
+                <div class="text-[10px] text-slate-500">조정할 파츠를 선택하세요 (선택한 하나만 이동해요)</div>
+                <div id="offset-target-list" class="flex flex-wrap gap-1 max-h-20 overflow-y-auto"></div>
                 <div class="flex items-center justify-between bg-slate-50 p-2 rounded-lg border border-slate-200">
                     <!-- Directional D-Pad -->
                     <div class="grid grid-cols-3 gap-1 w-24">
                         <div></div>
-                        <button id="btn-move-up"
-                            class="p-1.5 bg-white hover:bg-blue-50 active:bg-blue-100 text-slate-700 hover:text-blue-600 border border-slate-200 rounded text-center flex items-center justify-center transition shadow-sm">
+                        <button id="btn-move-up" class="p-1.5 bg-white hover:bg-blue-50 active:bg-blue-100 text-slate-700 hover:text-blue-600 border border-slate-200 rounded text-center flex items-center justify-center transition shadow-sm">
                             <i data-lucide="chevron-up" class="w-4 h-4"></i>
                         </button>
                         <div></div>
-                        <button id="btn-move-left"
-                            class="p-1.5 bg-white hover:bg-blue-50 active:bg-blue-100 text-slate-700 hover:text-blue-600 border border-slate-200 rounded text-center flex items-center justify-center transition shadow-sm">
+                        <button id="btn-move-left" class="p-1.5 bg-white hover:bg-blue-50 active:bg-blue-100 text-slate-700 hover:text-blue-600 border border-slate-200 rounded text-center flex items-center justify-center transition shadow-sm">
                             <i data-lucide="chevron-left" class="w-4 h-4"></i>
                         </button>
                         <div class="flex items-center justify-center text-[10px] text-slate-400 font-mono">1px</div>
-                        <button id="btn-move-right"
-                            class="p-1.5 bg-white hover:bg-blue-50 active:bg-blue-100 text-slate-700 hover:text-blue-600 border border-slate-200 rounded text-center flex items-center justify-center transition shadow-sm">
+                        <button id="btn-move-right" class="p-1.5 bg-white hover:bg-blue-50 active:bg-blue-100 text-slate-700 hover:text-blue-600 border border-slate-200 rounded text-center flex items-center justify-center transition shadow-sm">
                             <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </button>
                         <div></div>
-                        <button id="btn-move-down"
-                            class="p-1.5 bg-white hover:bg-blue-50 active:bg-blue-100 text-slate-700 hover:text-blue-600 border border-slate-200 rounded text-center flex items-center justify-center transition shadow-sm">
+                        <button id="btn-move-down" class="p-1.5 bg-white hover:bg-blue-50 active:bg-blue-100 text-slate-700 hover:text-blue-600 border border-slate-200 rounded text-center flex items-center justify-center transition shadow-sm">
                             <i data-lucide="chevron-down" class="w-4 h-4"></i>
                         </button>
                         <div></div>
                     </div>
                     <!-- Value Indicator -->
                     <div class="text-right text-xs space-y-1 font-mono pr-2">
-                        <div class="text-slate-500">X: <span id="val-offset-x"
-                                class="font-bold text-blue-600">0px</span></div>
-                        <div class="text-slate-500">Y: <span id="val-offset-y"
-                                class="font-bold text-blue-600">0px</span></div>
+                        <div class="text-slate-500">X: <span id="val-offset-x" class="font-bold text-blue-600">0px</span></div>
+                        <div class="text-slate-500">Y: <span id="val-offset-y" class="font-bold text-blue-600">0px</span></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <div id="resizer-left"
-            class="w-1.5 shrink-0 cursor-col-resize bg-slate-200 hover:bg-blue-400 transition-colors touch-none z-20"
-            title="드래그: 너비 조절 / 더블클릭: 기본 너비로 복원"></div>
+        <div id="resizer-left" class="w-1.5 shrink-0 cursor-col-resize bg-slate-200 hover:bg-blue-400 transition-colors touch-none z-20" title="드래그: 너비 조절 / 더블클릭: 기본 너비로 복원"></div>
         <!-- 2. CENTER PANEL: Preview Canvas & Layer Reordering -->
         <section class="flex-1 bg-slate-100 flex flex-col h-full relative overflow-hidden">
             <!-- Vertical Top Layer Controls -->
-            <div
-                class="absolute top-3 left-3 z-20 w-72 max-w-[60%] bg-white/95 backdrop-blur border border-slate-200 rounded-lg shadow-xl overflow-hidden">
-                <div class="px-4 py-2 flex items-center justify-between cursor-pointer hover:bg-slate-50"
-                    id="btn-toggle-layers">
+            <div class="absolute top-3 left-3 z-20 w-72 max-w-[60%] bg-white/95 backdrop-blur border border-slate-200 rounded-lg shadow-xl overflow-hidden">
+                <div class="px-4 py-2 flex items-center justify-between cursor-pointer hover:bg-slate-50" id="btn-toggle-layers">
                     <div class="flex items-center gap-2">
                         <i data-lucide="layers" class="w-4 h-4 text-blue-500"></i>
-                        <span class="text-xs font-semibold text-slate-700">레이어 순서 조정</span>
-                        <span id="active-layers-count"
-                            class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-full font-mono">0</span>
+                        <span class="text-xs font-semibold text-slate-700">레이어 순서 조정 (위 = 최상단)</span>
+                        <span id="active-layers-count" class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-full font-mono">0</span>
                     </div>
                     <div class="flex items-center gap-1 text-slate-500 text-xs">
                         <span id="layer-toggle-text">펼치기</span>
@@ -230,8 +196,7 @@
                     </div>
                 </div>
                 <!-- Collapsible Vertical Layers Container -->
-                <div id="layers-panel"
-                    class="hidden px-3 py-2 border-t border-slate-200 bg-slate-50 max-h-64 overflow-y-auto">
+                <div id="layers-panel" class="hidden px-3 py-2 border-t border-slate-200 bg-slate-50 max-h-64 overflow-y-auto">
                     <div id="active-layers-bar" class="flex flex-col gap-1.5">
                         <!-- Dynamic Vertical Layer List -->
                     </div>
@@ -239,11 +204,10 @@
             </div>
 
             <!-- Viewport Canvas Container -->
-            <div id="canvas-viewport"
-                class="flex-1 flex items-center justify-center p-4 transparent-bg relative overflow-hidden touch-none cursor-grab active:cursor-grabbing">
+            <div id="canvas-viewport" class="flex-1 flex items-center justify-center p-4 transparent-bg relative overflow-hidden touch-none cursor-grab active:cursor-grabbing">
                 <div id="canvas-transform-wrapper" class="relative flex items-center justify-center origin-center">
                     <canvas id="main-canvas" class="shadow-2xl rounded border border-slate-300 block"></canvas>
-
+                    
                     <!-- Crop Framing Overlay (Resizable Square) -->
                     <div id="crop-overlay" class="crop-box absolute hidden pointer-events-auto">
                         <div class="crop-handle -top-1.5 -left-1.5 cursor-nwse-resize" data-handle="nw"></div>
@@ -251,9 +215,7 @@
                         <div class="crop-handle -bottom-1.5 -left-1.5 cursor-nesw-resize" data-handle="sw"></div>
                         <div class="crop-handle -bottom-1.5 -right-1.5 cursor-nwse-resize" data-handle="se"></div>
                         <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <span
-                                class="text-[10px] font-bold text-blue-600 bg-white/90 px-1.5 py-0.5 rounded shadow">미리보기
-                                영역</span>
+                            <span class="text-[10px] font-bold text-blue-600 bg-white/90 px-1.5 py-0.5 rounded shadow">얼굴/프레임 영역</span>
                         </div>
                     </div>
                 </div>
@@ -266,42 +228,32 @@
                     <span class="text-xs font-semibold text-slate-500 flex items-center gap-1">
                         <i data-lucide="search" class="w-3.5 h-3.5"></i> 확대/축소
                     </span>
-                    <button id="btn-zoom-out" class="p-1 hover:bg-slate-100 text-slate-700 rounded transition"><i
-                            data-lucide="minus" class="w-4 h-4"></i></button>
-                    <input type="range" id="zoom-range" min="30" max="300" value="100"
-                        class="w-28 accent-blue-500 h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
-                    <button id="btn-zoom-in" class="p-1 hover:bg-slate-100 text-slate-700 rounded transition"><i
-                            data-lucide="plus" class="w-4 h-4"></i></button>
+                    <button id="btn-zoom-out" class="p-1 hover:bg-slate-100 text-slate-700 rounded transition"><i data-lucide="minus" class="w-4 h-4"></i></button>
+                    <input type="range" id="zoom-range" min="30" max="300" value="100" class="w-28 accent-blue-500 h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                    <button id="btn-zoom-in" class="p-1 hover:bg-slate-100 text-slate-700 rounded transition"><i data-lucide="plus" class="w-4 h-4"></i></button>
                     <span id="zoom-value" class="text-xs font-mono text-slate-500 w-10">100%</span>
-                    <button id="btn-zoom-reset"
-                        class="text-xs px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded transition ml-1">초기화</button>
+                    <button id="btn-zoom-reset" class="text-xs px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded transition ml-1">초기화</button>
                 </div>
 
                 <!-- Crop / Focus Mode Controls -->
                 <div class="flex items-center gap-3">
-                    <button id="btn-toggle-crop-mode"
-                        class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 border border-slate-300 rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
+                    <button id="btn-toggle-crop-mode" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 border border-slate-300 rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
                         <i data-lucide="crop" class="w-3.5 h-3.5 text-blue-500"></i>
-                        <span>얼굴 영역 지정하기!</span>
+                        <span>영역 지정 박스 키기</span>
                     </button>
                 </div>
             </div>
         </section>
 
-        <div id="resizer-right"
-            class="w-1.5 shrink-0 cursor-col-resize bg-slate-200 hover:bg-blue-400 transition-colors touch-none z-20"
-            title="드래그: 너비 조절 / 더블클릭: 기본 너비로 복원"></div>
+        <div id="resizer-right" class="w-1.5 shrink-0 cursor-col-resize bg-slate-200 hover:bg-blue-400 transition-colors touch-none z-20" title="드래그: 너비 조절 / 더블클릭: 기본 너비로 복원"></div>
         <!-- 3. RIGHT PANEL: Preset Combinations & Batch Download -->
         <section id="panel-right" class="w-96 border-l border-slate-200 bg-slate-50 flex flex-col h-full z-10 shrink-0">
             <!-- Save Preset Header -->
             <div class="p-4 border-b border-slate-200 bg-white">
-                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">현재 표정 조합
-                    저장</label>
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">현재 표정 조합 저장</label>
                 <div class="space-y-2">
-                    <input type="text" id="preset-name-input" placeholder="표정 이름"
-                        class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 transition">
-                    <button id="btn-save-preset"
-                        class="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-600/20">
+                    <input type="text" id="preset-name-input" placeholder="표정 이름 (예: 기쁨_01)" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 transition">
+                    <button id="btn-save-preset" class="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-600/20">
                         <i data-lucide="bookmark-plus" class="w-4 h-4"></i> 표정 저장하기
                     </button>
                 </div>
@@ -310,8 +262,7 @@
             <!-- Saved Presets Header & Bulk Actions -->
             <div class="p-3 border-b border-slate-200 flex items-center justify-between bg-white">
                 <span class="text-xs font-bold text-slate-700">저장된 표정 목록</span>
-                <button id="btn-download-zip"
-                    class="text-xs py-1.5 px-2.5 bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded-md flex items-center gap-1 transition font-medium">
+                <button id="btn-download-zip" class="text-xs py-1.5 px-2.5 bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded-md flex items-center gap-1 transition font-medium">
                     <i data-lucide="archive" class="w-3.5 h-3.5"></i> ZIP 일괄 다운로드
                 </button>
             </div>
@@ -327,13 +278,10 @@
     <div id="ui-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center">
         <div class="bg-white rounded-xl shadow-2xl p-5 w-96 max-w-[90vw] space-y-3">
             <p id="ui-modal-msg" class="text-sm text-slate-700" style="white-space:pre-line"></p>
-            <input id="ui-modal-input" type="text"
-                class="hidden select-text w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+            <input id="ui-modal-input" type="text" class="hidden select-text w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-500">
             <div class="flex justify-end gap-2">
-                <button id="ui-modal-cancel"
-                    class="px-3 py-1.5 text-xs rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">취소</button>
-                <button id="ui-modal-ok"
-                    class="px-3 py-1.5 text-xs rounded-lg bg-blue-600 hover:bg-blue-500 text-white">확인</button>
+                <button id="ui-modal-cancel" class="px-3 py-1.5 text-xs rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">취소</button>
+                <button id="ui-modal-ok" class="px-3 py-1.5 text-xs rounded-lg bg-blue-600 hover:bg-blue-500 text-white">확인</button>
             </div>
         </div>
     </div>
@@ -351,10 +299,10 @@
                 request.onupgradeneeded = (e) => {
                     const database = e.target.result;
                     if (!database.objectStoreNames.contains('assets')) {
-                        database.createObjectStore('assets', {keyPath: 'id'});
+                        database.createObjectStore('assets', { keyPath: 'id' });
                     }
                     if (!database.objectStoreNames.contains('presets')) {
-                        database.createObjectStore('presets', {keyPath: 'id'});
+                        database.createObjectStore('presets', { keyPath: 'id' });
                     }
                 };
                 request.onsuccess = (e) => {
@@ -406,7 +354,7 @@
         }
 
         // --- DIALOG / UTIL HELPERS ---
-        function uiDialog({message, input = false, value = '', cancel = true}) {
+        function uiDialog({ message, input = false, value = '', cancel = true }) {
             return new Promise(res => {
                 const m = document.getElementById('ui-modal'), inp = document.getElementById('ui-modal-input');
                 const ok = document.getElementById('ui-modal-ok'), no = document.getElementById('ui-modal-cancel');
@@ -415,36 +363,62 @@
                 no.classList.toggle('hidden', !cancel);
                 m.classList.remove('hidden');
                 (input ? inp : ok).focus(); if (input) inp.select();
-                const done = v => {m.classList.add('hidden'); ok.onclick = no.onclick = m.onkeydown = null; res(v);};
+                const done = v => { m.classList.add('hidden'); ok.onclick = no.onclick = m.onkeydown = null; res(v); };
                 ok.onclick = () => done(input ? inp.value : true);
                 no.onclick = () => done(input ? null : false);
                 m.onkeydown = e => {
-                    if (e.key === 'Enter') {e.preventDefault(); ok.click();}
+                    if (e.key === 'Enter') { e.preventDefault(); ok.click(); }
                     else if (e.key === 'Escape' && cancel) no.click();
                 };
             });
         }
-        const uiConfirm = message => uiDialog({message});
-        const uiPrompt = (message, value) => uiDialog({message, input: true, value});
-        const uiAlert = message => uiDialog({message, cancel: false});
-        const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+        const uiConfirm = message => uiDialog({ message });
+        const uiPrompt = (message, value) => uiDialog({ message, input: true, value });
+        const uiAlert = message => uiDialog({ message, cancel: false });
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const presetUsesPart = (pr, id) => ['eye', 'eyebrow', 'mouth'].some(k => pr.activeParts[k] === id) || (pr.activeParts.extra || []).includes(id);
         function removePartFromPreset(pr, id) {
-            ['eye', 'eyebrow', 'mouth'].forEach(k => {if (pr.activeParts[k] === id) pr.activeParts[k] = null;});
+            ['eye', 'eyebrow', 'mouth'].forEach(k => { if (pr.activeParts[k] === id) pr.activeParts[k] = null; });
             pr.activeParts.extra = (pr.activeParts.extra || []).filter(x => x !== id);
         }
 
         const CROP_KEY = 'expressionMaker.cropBox';
         function saveCropBox() {
-            try {localStorage.setItem(CROP_KEY, JSON.stringify(state.cropBox));} catch (e) { }
+            try { localStorage.setItem(CROP_KEY, JSON.stringify(state.cropBox)); } catch (e) {}
         }
         function loadCropBox() {
             try {
                 const c = JSON.parse(localStorage.getItem(CROP_KEY));
                 if (c && [c.x, c.y, c.size].every(v => typeof v === 'number' && isFinite(v)) && c.size > 0 && c.size <= 1) {
-                    state.cropBox = {x: c.x, y: c.y, size: c.size};
+                    state.cropBox = { x: c.x, y: c.y, size: c.size };
                 }
-            } catch (e) { }
+            } catch (e) {}
+        }
+
+        // --- LAYER ORDER (top -> bottom). Tokens: 'base','eye','eyebrow','mouth','extra:<partId>'.
+        // Legacy token 'extra' (whole group) is expanded so each extra part can be ordered individually.
+        function normalizeLayerOrder(order, extraIds) {
+            const out = [], seen = new Set();
+            const push = t => { if (!seen.has(t)) { seen.add(t); out.push(t); } };
+            (order || []).forEach(tok => {
+                if (tok === 'extra') [...extraIds].reverse().forEach(id => push('extra:' + id));
+                else if (tok.startsWith('extra:')) { if (extraIds.includes(tok.slice(6))) push(tok); }
+                else push(tok);
+            });
+            const missing = extraIds.map(id => 'extra:' + id).filter(t => !seen.has(t)).reverse(); // newest on top
+            return [...missing, ...out];
+        }
+        const currentExtraIds = () => state.activeParts.extra.map(p => p.id);
+        function drawPartOffset(c, p) {
+            const t = p.transform || { offsetX: 0, offsetY: 0 };
+            c.drawImage(p.imgElement, t.offsetX || 0, t.offsetY || 0);
+        }
+        function swapLayers(a, b) {
+            const n = normalizeLayerOrder(state.layerOrder, currentExtraIds());
+            const i = n.indexOf(a), j = n.indexOf(b);
+            if (i > -1 && j > -1) { [n[i], n[j]] = [n[j], n[i]]; state.layerOrder = n; }
+            renderActiveLayersBar();
+            requestCanvasDraw();
         }
 
         // --- APP STATE ---
@@ -467,7 +441,7 @@
             isPanning: false,
             panStartX: 0,
             panStartY: 0,
-            cropBox: {x: 0.25, y: 0.1, size: 0.5},
+            cropBox: { x: 0.25, y: 0.1, size: 0.5 },
             isCropToolActive: false
         };
 
@@ -475,7 +449,7 @@
             eye: '눈 파츠 목록',
             eyebrow: '눈썹 파츠 목록',
             mouth: '입 파츠 목록',
-            extra: '감정/기타 파츠 목록 (복수 선택)'
+            extra: '감정/기타 파츠 목록 (다중 선택 가능)'
         };
 
         // --- AUTOMATIC TRANSPARENT BOUNDING-BOX CROP FOR SMALL PARTS ---
@@ -599,9 +573,9 @@
                 img.src = URL.createObjectURL(blob);
                 await img.decode();
 
-                const item = {id: 'base', blob, name: file.name, transform: {offsetX: 0, offsetY: 0}};
+                const item = { id: 'base', blob, name: file.name, transform: { offsetX: 0, offsetY: 0 } };
                 await saveDBItem('assets', item);
-                state.baseImage = {...item, imgElement: img};
+                state.baseImage = { ...item, imgElement: img };
 
                 updateBaseStatus();
                 requestCanvasDraw();
@@ -640,10 +614,10 @@
                     img.src = URL.createObjectURL(blob);
                     await img.decode();
 
-                    const transform = {offsetX: 0, offsetY: 0};
-                    const item = {id, category: state.currentCategory, name, blob, transform};
+                    const transform = { offsetX: 0, offsetY: 0 };
+                    const item = { id, category: state.currentCategory, name, blob, transform };
                     await saveDBItem('assets', item);
-                    state.parts.push({...item, imgElement: img});
+                    state.parts.push({ ...item, imgElement: img });
                 }
 
                 inputPartFile.value = '';
@@ -673,7 +647,7 @@
             btnSavePreset.addEventListener('click', async () => {
                 const name = presetNameInput.value.trim() || `표정_${state.presets.length + 1}`;
                 const presetId = 'preset_' + Date.now();
-
+                
                 const activeMap = {
                     eye: state.activeParts.eye ? state.activeParts.eye.id : null,
                     eyebrow: state.activeParts.eyebrow ? state.activeParts.eyebrow.id : null,
@@ -685,8 +659,8 @@
                     id: presetId,
                     name,
                     activeParts: activeMap,
-                    layerOrder: [...state.layerOrder],
-                    cropBox: {...state.cropBox}
+                    layerOrder: normalizeLayerOrder(state.layerOrder, currentExtraIds()),
+                    cropBox: { ...state.cropBox }
                 };
 
                 await saveDBItem('presets', newPreset);
@@ -703,7 +677,7 @@
                 if (await uiConfirm('모든 베이스 이미지, 파츠, 저장된 표정이 삭제됩니다. 계속하시겠습니까?')) {
                     await clearDBStore('assets');
                     await clearDBStore('presets');
-                    try {localStorage.removeItem(CROP_KEY);} catch (e) { }
+                    try { localStorage.removeItem(CROP_KEY); } catch (e) {}
                     location.reload();
                 }
             });
@@ -729,7 +703,7 @@
                 const part = state.selectedPartForOffset;
                 if (!part) return;
 
-                part.transform = part.transform || {offsetX: 0, offsetY: 0};
+                part.transform = part.transform || { offsetX: 0, offsetY: 0 };
                 part.transform.offsetX += dx;
                 part.transform.offsetY += dy;
 
@@ -754,7 +728,7 @@
             btnResetPartOffset.addEventListener('click', () => {
                 const part = state.selectedPartForOffset;
                 if (!part) return;
-                part.transform = {offsetX: 0, offsetY: 0};
+                part.transform = { offsetX: 0, offsetY: 0 };
                 updateOffsetUI(part);
                 saveDBItem('assets', {
                     id: part.id,
@@ -767,18 +741,51 @@
             });
         }
 
+        function getActivePartList() {
+            const a = state.activeParts;
+            return [a.eye, a.eyebrow, a.mouth, ...a.extra].filter(Boolean);
+        }
+        function renderOffsetTargets() {
+            const box = document.getElementById('offset-target-list');
+            if (!box) return;
+            box.innerHTML = '';
+            const cur = state.selectedPartForOffset;
+            getActivePartList().forEach(p => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = p.name;
+                b.title = p.name;
+                b.className = 'max-w-[110px] truncate px-2 py-0.5 rounded-full text-[10px] border transition ' +
+                    (cur && cur.id === p.id ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:border-blue-400');
+                b.addEventListener('click', () => updateOffsetUI(p));
+                box.appendChild(b);
+            });
+        }
+        // After toggling a part on/off: aim the D-pad at it, or fall back to another active part
+        function retargetAfterToggle(part, nowSelected) {
+            if (nowSelected) return updateOffsetUI(part);
+            const cur = state.selectedPartForOffset;
+            if (cur && cur.id === part.id) {
+                const rest = getActivePartList();
+                return updateOffsetUI(rest.length ? rest[rest.length - 1] : null);
+            }
+            updateOffsetUI(cur);
+        }
         function updateOffsetUI(part) {
+            if (part && !getActivePartList().some(p => p.id === part.id)) part = null;
             if (!part) {
                 partTransformPanel.classList.add('hidden');
                 state.selectedPartForOffset = null;
+                renderOffsetTargets();
                 return;
             }
             state.selectedPartForOffset = part;
             partTransformPanel.classList.remove('hidden');
 
-            const t = part.transform || {offsetX: 0, offsetY: 0};
+            const t = part.transform || { offsetX: 0, offsetY: 0 };
             if (valOffsetX) valOffsetX.textContent = `${t.offsetX || 0}px`;
             if (valOffsetY) valOffsetY.textContent = `${t.offsetY || 0}px`;
+            renderOffsetTargets();
         }
 
         // --- HIGH-PERFORMANCE ZERO-DELAY PAN & ZOOM ---
@@ -838,7 +845,7 @@
                 state.zoomLevel = Math.min(300, Math.max(30, state.zoomLevel + delta));
                 scheduleTransform();
                 updateCropOverlayPosition();
-            }, {passive: false});
+            }, { passive: false });
 
             // Zero-delay Pointer Drag optimized via rAF
             canvasViewport.addEventListener('pointerdown', (e) => {
@@ -859,7 +866,7 @@
             const stopPan = (e) => {
                 if (state.isPanning) {
                     state.isPanning = false;
-                    try {canvasViewport.releasePointerCapture(e.pointerId);} catch (err) { }
+                    try { canvasViewport.releasePointerCapture(e.pointerId); } catch(err) {}
                     updateCropOverlayPosition();
                 }
             };
@@ -872,15 +879,15 @@
         function setupPanelResizers() {
             const MIN_CENTER = 360, DEAD = 5, HANDLE = 12;
             const cfg = [
-                {handle: 'resizer-left', panel: 'panel-left', other: 'panel-right', side: 1, def: 320, min: 240, max: 480, key: 'expressionMaker.leftW'},
-                {handle: 'resizer-right', panel: 'panel-right', other: 'panel-left', side: -1, def: 384, min: 280, max: 560, key: 'expressionMaker.rightW'}
+                { handle: 'resizer-left', panel: 'panel-left', other: 'panel-right', side: 1, def: 320, min: 240, max: 480, key: 'expressionMaker.leftW' },
+                { handle: 'resizer-right', panel: 'panel-right', other: 'panel-left', side: -1, def: 384, min: 280, max: 560, key: 'expressionMaker.rightW' }
             ];
             cfg.forEach(c => {
                 const handle = document.getElementById(c.handle), panel = document.getElementById(c.panel);
                 const otherEl = document.getElementById(c.other);
                 const limit = () => Math.max(c.min, Math.min(c.max, panel.parentElement.clientWidth - otherEl.offsetWidth - HANDLE - MIN_CENTER));
-                const apply = w => {panel.style.width = Math.round(Math.max(c.min, Math.min(limit(), w))) + 'px';};
-                try {const sv = parseInt(localStorage.getItem(c.key)); if (sv) apply(sv);} catch (e) { }
+                const apply = w => { panel.style.width = Math.round(Math.max(c.min, Math.min(limit(), w))) + 'px'; };
+                try { const sv = parseInt(localStorage.getItem(c.key)); if (sv) apply(sv); } catch (e) {}
 
                 let active = false, moved = false, startX = 0, startW = 0, pid = null;
                 handle.addEventListener('pointerdown', e => {
@@ -900,17 +907,17 @@
                 const end = cancel => {
                     if (!active) return;
                     active = false;
-                    try {handle.releasePointerCapture(pid);} catch (e) { }
+                    try { handle.releasePointerCapture(pid); } catch (e) {}
                     document.body.classList.remove('resizing'); handle.classList.remove('bg-blue-500');
                     if (cancel) panel.style.width = startW + 'px';
-                    else if (moved) {try {localStorage.setItem(c.key, panel.offsetWidth);} catch (e) { } }
+                    else if (moved) { try { localStorage.setItem(c.key, panel.offsetWidth); } catch (e) {} }
                 };
                 handle.addEventListener('pointerup', () => end(false));
                 handle.addEventListener('pointercancel', () => end(true));
-                window.addEventListener('keydown', e => {if (e.key === 'Escape') end(true);});
+                window.addEventListener('keydown', e => { if (e.key === 'Escape') end(true); });
                 window.addEventListener('blur', () => end(true));
                 window.addEventListener('resize', () => apply(panel.offsetWidth));
-                handle.addEventListener('dblclick', () => {apply(c.def); try {localStorage.removeItem(c.key);} catch (e) { } });
+                handle.addEventListener('dblclick', () => { apply(c.def); try { localStorage.removeItem(c.key); } catch (e) {} });
             });
         }
 
@@ -919,7 +926,7 @@
             let isDraggingBox = false;
             let activeHandle = null;
             let startX = 0, startY = 0;
-            let startBox = {...state.cropBox};
+            let startBox = { ...state.cropBox };
 
             cropOverlay.addEventListener('mousedown', (e) => {
                 e.stopPropagation();
@@ -931,7 +938,7 @@
                 }
                 startX = e.clientX;
                 startY = e.clientY;
-                startBox = {...state.cropBox};
+                startBox = { ...state.cropBox };
             });
 
             window.addEventListener('mousemove', (e) => {
@@ -1017,7 +1024,7 @@
                     const img = new Image();
                     img.src = URL.createObjectURL(item.blob);
                     await img.decode();
-                    const fullItem = {...item, imgElement: img};
+                    const fullItem = { ...item, imgElement: img };
 
                     if (item.id === 'base') {
                         state.baseImage = fullItem;
@@ -1057,13 +1064,14 @@
 
             categoryParts.forEach(part => {
                 const isExtra = state.currentCategory === 'extra';
-                const isSelected = isExtra
+                const isSelected = isExtra 
                     ? state.activeParts.extra.some(p => p.id === part.id)
                     : (state.activeParts[state.currentCategory] && state.activeParts[state.currentCategory].id === part.id);
 
                 const itemEl = document.createElement('div');
-                itemEl.className = `p-2 rounded-lg border transition flex items-center justify-between gap-2 cursor-pointer ${isSelected ? 'bg-blue-50 border-blue-500 ring-1 ring-blue-500' : 'bg-white border-slate-200 hover:border-slate-300'
-                    }`;
+                itemEl.className = `p-2 rounded-lg border transition flex items-center justify-between gap-2 cursor-pointer ${
+                    isSelected ? 'bg-blue-50 border-blue-500 ring-1 ring-blue-500' : 'bg-white border-slate-200 hover:border-slate-300'
+                }`;
 
                 const cropThumb = getCroppedThumbnailDataURL(part.imgElement);
 
@@ -1101,7 +1109,7 @@
                             state.activeParts[state.currentCategory] = part;
                         }
                     }
-                    updateOffsetUI(isSelected ? null : part);
+                    retargetAfterToggle(part, !isSelected);
                     renderCategoryParts();
                     renderActiveLayersBar();
                     requestCanvasDraw();
@@ -1121,7 +1129,7 @@
                             category: part.category,
                             name: part.name,
                             blob: part.blob,
-                            transform: part.transform || {offsetX: 0, offsetY: 0}
+                            transform: part.transform || { offsetX: 0, offsetY: 0 }
                         });
                         renderCategoryParts();
                         renderActiveLayersBar();
@@ -1136,7 +1144,7 @@
                     const used = state.presets.filter(pr => presetUsesPart(pr, part.id));
                     if (await uiConfirm(`'${part.name}' 파츠를 삭제하시겠습니까?` + (used.length ? `\n저장된 표정 ${used.length}개에서도 이 파츠가 빠집니다.` : ''))) {
                         await deleteDBItem('assets', part.id);
-                        for (const pr of used) {removePartFromPreset(pr, part.id); await saveDBItem('presets', pr);}
+                        for (const pr of used) { removePartFromPreset(pr, part.id); await saveDBItem('presets', pr); }
                         URL.revokeObjectURL(part.imgElement.src);
                         renderPresets();
                         state.parts = state.parts.filter(p => p.id !== part.id);
@@ -1167,16 +1175,14 @@
             container.innerHTML = '';
 
             const activeList = [];
-            state.layerOrder.forEach(catKey => {
-                if (catKey === 'base' && state.baseImage) {
-                    activeList.push({id: 'base', name: '기본 베이스', cat: 'base'});
-                } else if (catKey === 'extra') {
-                    state.activeParts.extra.forEach(p => {
-                        activeList.push({id: p.id, name: p.name, cat: 'extra', item: p});
-                    });
-                } else if (state.activeParts[catKey]) {
-                    const p = state.activeParts[catKey];
-                    activeList.push({id: p.id, name: p.name, cat: catKey, item: p});
+            normalizeLayerOrder(state.layerOrder, currentExtraIds()).forEach(tok => {
+                if (tok === 'base') {
+                    if (state.baseImage) activeList.push({ tok, name: '기본 베이스' });
+                } else {
+                    const p = tok.startsWith('extra:')
+                        ? state.activeParts.extra.find(e => e.id === tok.slice(6))
+                        : state.activeParts[tok];
+                    if (p) activeList.push({ tok, name: p.name });
                 }
             });
 
@@ -1209,39 +1215,8 @@
                 const btnUp = layerChip.querySelector('.btn-move-layer-up');
                 const btnDown = layerChip.querySelector('.btn-move-layer-down');
 
-                if (btnUp && idx > 0) {
-                    btnUp.addEventListener('click', () => {
-                        const targetCatKey = layer.cat;
-                        const prevCatKey = activeList[idx - 1].cat;
-                        const idx1 = state.layerOrder.indexOf(targetCatKey);
-                        const idx2 = state.layerOrder.indexOf(prevCatKey);
-
-                        if (idx1 !== -1 && idx2 !== -1 && idx1 !== idx2) {
-                            const temp = state.layerOrder[idx1];
-                            state.layerOrder[idx1] = state.layerOrder[idx2];
-                            state.layerOrder[idx2] = temp;
-                        }
-                        renderActiveLayersBar();
-                        requestCanvasDraw();
-                    });
-                }
-
-                if (btnDown && idx < activeList.length - 1) {
-                    btnDown.addEventListener('click', () => {
-                        const targetCatKey = layer.cat;
-                        const nextCatKey = activeList[idx + 1].cat;
-                        const idx1 = state.layerOrder.indexOf(targetCatKey);
-                        const idx2 = state.layerOrder.indexOf(nextCatKey);
-
-                        if (idx1 !== -1 && idx2 !== -1 && idx1 !== idx2) {
-                            const temp = state.layerOrder[idx1];
-                            state.layerOrder[idx1] = state.layerOrder[idx2];
-                            state.layerOrder[idx2] = temp;
-                        }
-                        renderActiveLayersBar();
-                        requestCanvasDraw();
-                    });
-                }
+                if (btnUp && idx > 0) btnUp.addEventListener('click', () => swapLayers(layer.tok, activeList[idx - 1].tok));
+                if (btnDown && idx < activeList.length - 1) btnDown.addEventListener('click', () => swapLayers(layer.tok, activeList[idx + 1].tok));
 
                 container.appendChild(layerChip);
             });
@@ -1283,28 +1258,20 @@
 
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Draw layers from bottom to top (Reverse layerOrder)
-            const renderStack = [...state.layerOrder].reverse();
-
-            renderStack.forEach(catKey => {
-                if (catKey === 'base') {
-                    ctx.drawImage(baseImg, 0, 0);
-                } else if (catKey === 'extra') {
-                    state.activeParts.extra.forEach(p => {
-                        const t = p.transform || {offsetX: 0, offsetY: 0};
-                        ctx.drawImage(p.imgElement, t.offsetX || 0, t.offsetY || 0);
-                    });
-                } else if (state.activeParts[catKey]) {
-                    const p = state.activeParts[catKey];
-                    const t = p.transform || {offsetX: 0, offsetY: 0};
-                    ctx.drawImage(p.imgElement, t.offsetX || 0, t.offsetY || 0);
-                }
+            // Draw layers from bottom to top (reverse of top->bottom order)
+            const renderStack = normalizeLayerOrder(state.layerOrder, currentExtraIds()).reverse();
+            renderStack.forEach(tok => {
+                if (tok === 'base') { ctx.drawImage(baseImg, 0, 0); return; }
+                const p = tok.startsWith('extra:')
+                    ? state.activeParts.extra.find(e => e.id === tok.slice(6))
+                    : state.activeParts[tok];
+                if (p) drawPartOffset(ctx, p);
             });
 
             fitCanvas();
         }
 
-        function fitCanvas() {
+                function fitCanvas() {
             if (canvas.width && canvasViewport.clientWidth) {
                 const s = Math.min((canvasViewport.clientWidth - 32) / canvas.width, (canvasViewport.clientHeight - 32) / canvas.height, 1);
                 canvas.style.width = Math.round(canvas.width * s) + 'px';
@@ -1314,7 +1281,7 @@
         }
         window.addEventListener('resize', () => fitCanvas());
 
-        // --- PRESET CARDS & PREVIEWS ---
+// --- PRESET CARDS & PREVIEWS ---
         function renderPresets() {
             const container = document.getElementById('presets-container');
             container.innerHTML = '';
@@ -1327,7 +1294,7 @@
                 return;
             }
 
-            state.presets.forEach(preset => {
+            [...state.presets].sort((a, b) => b.id.localeCompare(a.id)).forEach(preset => {
                 const card = document.createElement('div');
                 card.className = 'p-3 bg-white border border-slate-200 rounded-xl shadow-sm space-y-3';
 
@@ -1344,7 +1311,7 @@
                         </div>
                         <div class="flex-1 flex flex-col justify-between h-24 py-0.5">
                             <button type="button" class="btn-apply-preset w-full py-2 bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-                                <i data-lucide="play" class="w-3.5 h-3.5 pointer-events-none"></i> 이 표정 적용하기
+                                <i data-lucide="play" class="w-3.5 h-3.5 pointer-events-none"></i> 미리보기에 적용
                             </button>
                             <div class="flex items-center gap-2">
                                 <button type="button" class="btn-download-preset flex-1 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-md text-xs font-medium flex items-center justify-center gap-1 transition">
@@ -1386,11 +1353,12 @@
                     state.activeParts.extra = (activeMap.extra || []).map(id => state.parts.find(p => p.id === id)).filter(Boolean);
 
                     if (preset.layerOrder) {
-                        state.layerOrder = [...preset.layerOrder];
+                        state.layerOrder = normalizeLayerOrder(preset.layerOrder, currentExtraIds());
                     }
                     if (preset.cropBox) {
-                        state.cropBox = {...preset.cropBox};
+                        state.cropBox = { ...preset.cropBox };
                         saveCropBox();
+                        updateOffsetUI(state.selectedPartForOffset);
                     }
 
                     renderCategoryParts();
@@ -1433,7 +1401,7 @@
             const renderCanvas = document.createElement('canvas');
             const ctx = renderCanvas.getContext('2d');
 
-            if (!state.baseImage) {renderCanvas.width = renderCanvas.height = 1; return renderCanvas;}
+            if (!state.baseImage) { renderCanvas.width = renderCanvas.height = 1; return renderCanvas; }
 
             const baseImg = state.baseImage.imgElement;
             const fullW = baseImg.naturalWidth || baseImg.width;
@@ -1444,32 +1412,19 @@
             fullCanvas.height = fullH;
             const fullCtx = fullCanvas.getContext('2d');
 
-            const renderStack = [...(preset.layerOrder || state.layerOrder)].reverse();
             const activeMap = preset.activeParts;
-
-            renderStack.forEach(catKey => {
-                if (catKey === 'base') {
-                    fullCtx.drawImage(baseImg, 0, 0);
-                } else if (catKey === 'extra') {
-                    (activeMap.extra || []).forEach(id => {
-                        const p = state.parts.find(part => part.id === id);
-                        if (p) {
-                            const t = p.transform || {offsetX: 0, offsetY: 0};
-                            fullCtx.drawImage(p.imgElement, t.offsetX || 0, t.offsetY || 0);
-                        }
-                    });
-                } else if (activeMap[catKey]) {
-                    const p = state.parts.find(part => part.id === activeMap[catKey]);
-                    if (p) {
-                        const t = p.transform || {offsetX: 0, offsetY: 0};
-                        fullCtx.drawImage(p.imgElement, t.offsetX || 0, t.offsetY || 0);
-                    }
-                }
+            const extraIds = (activeMap.extra || []).filter(id => state.parts.some(pt => pt.id === id));
+            const renderStack = normalizeLayerOrder(preset.layerOrder || state.layerOrder, extraIds).reverse();
+            renderStack.forEach(tok => {
+                if (tok === 'base') { fullCtx.drawImage(baseImg, 0, 0); return; }
+                const id = tok.startsWith('extra:') ? tok.slice(6) : activeMap[tok];
+                const p = id && state.parts.find(part => part.id === id);
+                if (p) drawPartOffset(fullCtx, p);
             });
 
             if (isCrop) {
                 // Crop Framing Mode for Preset Thumbnail Icon
-                const crop = preset.cropBox || {x: 0, y: 0, size: 1};
+                const crop = preset.cropBox || { x: 0, y: 0, size: 1 };
                 const cropX = crop.x * fullW;
                 const cropY = crop.y * fullH;
                 const cropSize = crop.size * fullW;
@@ -1515,10 +1470,10 @@
                 const tempCanvas = generatePresetCanvas(preset, false); // Full resolution image
                 const dataUrl = tempCanvas.toDataURL('image/png');
                 const base64Data = dataUrl.replace(/^data:image\/png;base64,/, "");
-                folder.file(`${fname}.png`, base64Data, {base64: true});
+                folder.file(`${fname}.png`, base64Data, { base64: true });
             });
 
-            const content = await zip.generateAsync({type: 'blob'});
+            const content = await zip.generateAsync({ type: 'blob' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(content);
             link.download = 'character_expressions.zip';
@@ -1526,5 +1481,4 @@
         }
     </script>
 </body>
-
 </html>
