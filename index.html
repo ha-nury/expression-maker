@@ -1609,7 +1609,7 @@
                 if (cropped) tempCanvas = cropToStandingRange(tempCanvas);
                 const dataUrl = tempCanvas.toDataURL('image/png');
                 const base64Data = dataUrl.replace(/^data:image\/png;base64,/, "");
-                folder.file(`${fname}${cropped ? '_cropped' : ''}.png`, base64Data, { base64: true });
+                folder.file(`${fname}.png`, base64Data, { base64: true });
             });
 
             const content = await zip.generateAsync({ type: 'blob' });
