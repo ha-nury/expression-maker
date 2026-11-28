@@ -1492,7 +1492,7 @@
                     if (!state.baseImage) { await uiAlert('베이스 이미지가 없어 이미지를 만들 수 없습니다.'); return; }
                     const out = cropToStandingRange(generatePresetCanvas(preset, false));
                     const link = document.createElement('a');
-                    link.download = `${preset.name}_cropped.png`;
+                    link.download = `${preset.name}.png`;
                     link.href = out.toDataURL('image/png');
                     link.click();
                 };
@@ -1609,7 +1609,7 @@
                 if (cropped) tempCanvas = cropToStandingRange(tempCanvas);
                 const dataUrl = tempCanvas.toDataURL('image/png');
                 const base64Data = dataUrl.replace(/^data:image\/png;base64,/, "");
-                folder.file(`${fname}.png`, base64Data, { base64: true });
+                folder.file(`${fname}${cropped ? '_cropped' : ''}.png`, base64Data, { base64: true });
             });
 
             const content = await zip.generateAsync({ type: 'blob' });
