@@ -231,7 +231,7 @@
                         <div class="crop-handle -bottom-1.5 -left-1.5 cursor-nesw-resize" data-handle="sw"></div>
                         <div class="crop-handle -bottom-1.5 -right-1.5 cursor-nwse-resize" data-handle="se"></div>
                         <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <span class="text-[10px] font-bold text-blue-600 bg-white/90 px-1.5 py-0.5 rounded shadow">얼굴/프레임 영역</span>
+                            <span class="text-[10px] font-bold text-blue-600 bg-white/90 px-1.5 py-0.5 rounded shadow">미리보기 영역</span>
                         </div>
                     </div>
 
@@ -262,7 +262,7 @@
                 <div class="flex items-center gap-3">
                     <button id="btn-toggle-crop-mode" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 border border-slate-300 rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
                         <i data-lucide="crop" class="w-3.5 h-3.5 text-blue-500"></i>
-                        <span>영역 지정 박스 키기</span>
+                        <span>얼굴 미리보기 영역 설정</span>
                     </button>
                 </div>
             </div>
@@ -1418,8 +1418,11 @@
                                 <i data-lucide="play" class="w-3.5 h-3.5 pointer-events-none"></i> 미리보기에 적용
                             </button>
                             <div class="flex items-center gap-2">
-                                <button type="button" class="btn-download-preset flex-1 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-md text-xs font-medium flex items-center justify-center gap-1 transition">
-                                    <i data-lucide="download" class="w-3 h-3 pointer-events-none"></i> 다운로드
+                                <button type="button" class="btn-download-preset flex-1 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-md text-[11px] leading-tight font-medium flex items-center justify-center gap-1 transition" title="원본 전체 이미지 다운로드">
+                                    <i data-lucide="download" class="w-3 h-3 pointer-events-none shrink-0"></i> 원본 다운로드
+                                </button>
+                                <button type="button" class="btn-download-preset-cropped flex-1 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-600 border border-orange-200 rounded-md text-[11px] leading-tight font-medium flex items-center justify-center gap-1 transition" title="스탠딩용 크롭 범위만 다운로드">
+                                    <i data-lucide="crop" class="w-3 h-3 pointer-events-none shrink-0"></i> 크롭 다운로드
                                 </button>
                                 <button type="button" class="btn-delete-preset p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-md text-xs transition" title="삭제">
                                     <i data-lucide="trash-2" class="w-3.5 h-3.5 pointer-events-none"></i>
@@ -1479,6 +1482,18 @@
                     const link = document.createElement('a');
                     link.download = `${preset.name}.png`;
                     link.href = tempCanvas.toDataURL('image/png');
+                    link.click();
+                };
+
+                // Download Single Preset Image (Standing Crop Range only)
+                card.querySelector('.btn-download-preset-cropped').onclick = async (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (!state.baseImage) { await uiAlert('베이스 이미지가 없어 이미지를 만들 수 없습니다.'); return; }
+                    const out = cropToStandingRange(generatePresetCanvas(preset, false));
+                    const link = document.createElement('a');
+                    link.download = `${preset.name}_cropped.png`;
+                    link.href = out.toDataURL('image/png');
                     link.click();
                 };
 
@@ -1555,6 +1570,19 @@
             ctx.drawImage(tempCanvas, 0, 0);
         }
 
+        // Crop a full-size canvas to the saved standing crop range
+        function cropToStandingRange(src) {
+            const W = src.width, H = src.height, c = state.standingCrop;
+            const cx = Math.max(0, Math.min(W - 1, Math.round(c.x * W)));
+            const cy = Math.max(0, Math.min(H - 1, Math.round(c.y * H)));
+            const cw = Math.max(1, Math.min(W - cx, Math.round(c.w * W)));
+            const ch = Math.max(1, Math.min(H - cy, Math.round(c.h * H)));
+            const out = document.createElement('canvas');
+            out.width = cw; out.height = ch;
+            out.getContext('2d').drawImage(src, cx, cy, cw, ch, 0, 0, cw, ch);
+            return out;
+        }
+
         // --- BATCH ZIP DOWNLOAD (FULL RESOLUTION) ---
         async function downloadAllPresetsZip(kind = 'original') {
             if (state.presets.length === 0) {
@@ -1578,17 +1606,7 @@
                 while (usedNames.has(fname)) fname = `${safe}_${n++}`;
                 usedNames.add(fname);
                 let tempCanvas = generatePresetCanvas(preset, false); // Full resolution image
-                if (cropped) {
-                    const W = tempCanvas.width, H = tempCanvas.height, c = state.standingCrop;
-                    const cx = Math.max(0, Math.min(W - 1, Math.round(c.x * W)));
-                    const cy = Math.max(0, Math.min(H - 1, Math.round(c.y * H)));
-                    const cw = Math.max(1, Math.min(W - cx, Math.round(c.w * W)));
-                    const ch = Math.max(1, Math.min(H - cy, Math.round(c.h * H)));
-                    const out = document.createElement('canvas');
-                    out.width = cw; out.height = ch;
-                    out.getContext('2d').drawImage(tempCanvas, cx, cy, cw, ch, 0, 0, cw, ch);
-                    tempCanvas = out;
-                }
+                if (cropped) tempCanvas = cropToStandingRange(tempCanvas);
                 const dataUrl = tempCanvas.toDataURL('image/png');
                 const base64Data = dataUrl.replace(/^data:image\/png;base64,/, "");
                 folder.file(`${fname}.png`, base64Data, { base64: true });
