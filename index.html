@@ -59,6 +59,12 @@
             background: rgba(59, 130, 246, 0.15);
             box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.4);
         }
+        .standing-box {
+            border: 2px dashed #f97316;
+            background: rgba(249, 115, 22, 0.12);
+            box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.4);
+        }
+        .standing-handle { background-color: #f97316; }
         .crop-handle {
             width: 12px;
             height: 12px;
@@ -183,7 +189,7 @@
         <!-- 2. CENTER PANEL: Preview Canvas & Layer Reordering -->
         <section class="flex-1 bg-slate-100 flex flex-col h-full relative overflow-hidden">
             <!-- Vertical Top Layer Controls -->
-            <div class="absolute top-3 left-3 z-20 w-72 max-w-[60%] bg-white/95 backdrop-blur border border-slate-200 rounded-lg shadow-xl overflow-hidden">
+            <div class="absolute top-3 left-3 z-20 w-72 max-w-[46%] bg-white/95 backdrop-blur border border-slate-200 rounded-lg shadow-xl overflow-hidden">
                 <div class="px-4 py-2 flex items-center justify-between cursor-pointer hover:bg-slate-50" id="btn-toggle-layers">
                     <div class="flex items-center gap-2">
                         <i data-lucide="layers" class="w-4 h-4 text-blue-500"></i>
@@ -203,6 +209,16 @@
                 </div>
             </div>
 
+            <!-- Zoom Controls (floating, top-right of preview) -->
+            <div class="absolute top-3 right-3 z-20 max-w-[50%] flex items-center gap-1.5 px-2 py-1.5 bg-white/95 backdrop-blur border border-slate-200 rounded-lg shadow-xl">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
+                <button id="btn-zoom-out" class="p-1 hover:bg-slate-100 text-slate-700 rounded transition"><i data-lucide="minus" class="w-4 h-4"></i></button>
+                <input type="range" id="zoom-range" min="30" max="300" value="100" class="w-20 accent-blue-500 h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                <button id="btn-zoom-in" class="p-1 hover:bg-slate-100 text-slate-700 rounded transition"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                <span id="zoom-value" class="text-xs font-mono text-slate-500 w-9 text-right">100%</span>
+                <button id="btn-zoom-reset" class="text-xs px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded transition">초기화</button>
+            </div>
+
             <!-- Viewport Canvas Container -->
             <div id="canvas-viewport" class="flex-1 flex items-center justify-center p-4 transparent-bg relative overflow-hidden touch-none cursor-grab active:cursor-grabbing">
                 <div id="canvas-transform-wrapper" class="relative flex items-center justify-center origin-center">
@@ -218,21 +234,28 @@
                             <span class="text-[10px] font-bold text-blue-600 bg-white/90 px-1.5 py-0.5 rounded shadow">얼굴/프레임 영역</span>
                         </div>
                     </div>
+
+                    <!-- Standing Crop Overlay (free rectangle) -->
+                    <div id="standing-overlay" class="standing-box absolute hidden pointer-events-auto cursor-move">
+                        <div class="crop-handle standing-handle -top-1.5 -left-1.5 cursor-nwse-resize" data-handle="nw"></div>
+                        <div class="crop-handle standing-handle -top-1.5 -right-1.5 cursor-nesw-resize" data-handle="ne"></div>
+                        <div class="crop-handle standing-handle -bottom-1.5 -left-1.5 cursor-nesw-resize" data-handle="sw"></div>
+                        <div class="crop-handle standing-handle -bottom-1.5 -right-1.5 cursor-nwse-resize" data-handle="se"></div>
+                        <div class="absolute inset-0 flex items-start justify-center pointer-events-none">
+                            <span class="text-[10px] font-bold text-orange-600 bg-white/90 px-1.5 py-0.5 rounded-b shadow">스탠딩 크롭 범위</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <!-- Bottom Toolbar: Zoom Controls & Crop Framing Toggle -->
             <div class="h-12 bg-white border-t border-slate-200 px-6 flex items-center justify-between z-10">
-                <!-- Zoom Controls -->
+                <!-- Standing crop range (for bulk cropped download) -->
                 <div class="flex items-center gap-3">
-                    <span class="text-xs font-semibold text-slate-500 flex items-center gap-1">
-                        <i data-lucide="search" class="w-3.5 h-3.5"></i> 확대/축소
-                    </span>
-                    <button id="btn-zoom-out" class="p-1 hover:bg-slate-100 text-slate-700 rounded transition"><i data-lucide="minus" class="w-4 h-4"></i></button>
-                    <input type="range" id="zoom-range" min="30" max="300" value="100" class="w-28 accent-blue-500 h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
-                    <button id="btn-zoom-in" class="p-1 hover:bg-slate-100 text-slate-700 rounded transition"><i data-lucide="plus" class="w-4 h-4"></i></button>
-                    <span id="zoom-value" class="text-xs font-mono text-slate-500 w-10">100%</span>
-                    <button id="btn-zoom-reset" class="text-xs px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded transition ml-1">초기화</button>
+                    <button id="btn-toggle-standing-mode" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 border border-slate-300 rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
+                        <i data-lucide="frame" class="w-3.5 h-3.5 text-orange-500"></i>
+                        <span>스탠딩용 크롭 범위 설정</span>
+                    </button>
                 </div>
 
                 <!-- Crop / Focus Mode Controls -->
@@ -260,11 +283,16 @@
             </div>
 
             <!-- Saved Presets Header & Bulk Actions -->
-            <div class="p-3 border-b border-slate-200 flex items-center justify-between bg-white">
+            <div class="p-3 border-b border-slate-200 bg-white space-y-2">
                 <span class="text-xs font-bold text-slate-700">저장된 표정 목록</span>
-                <button id="btn-download-zip" class="text-xs py-1.5 px-2.5 bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded-md flex items-center gap-1 transition font-medium">
-                    <i data-lucide="archive" class="w-3.5 h-3.5"></i> ZIP 일괄 다운로드
-                </button>
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="btn-download-zip" class="text-[11px] leading-tight py-1.5 px-2 bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded-md flex items-center justify-center gap-1 transition font-medium">
+                        <i data-lucide="archive" class="w-3.5 h-3.5 shrink-0"></i> 원본 일괄 다운로드
+                    </button>
+                    <button id="btn-download-zip-cropped" class="text-[11px] leading-tight py-1.5 px-2 bg-orange-50 hover:bg-orange-100 text-orange-600 border border-orange-200 rounded-md flex items-center justify-center gap-1 transition font-medium">
+                        <i data-lucide="crop" class="w-3.5 h-3.5 shrink-0"></i> 크롭 버전 일괄 다운로드
+                    </button>
+                </div>
             </div>
 
             <!-- Presets List -->
@@ -421,6 +449,20 @@
             requestCanvasDraw();
         }
 
+        const STANDING_KEY = 'expressionMaker.standingCrop';
+        function saveStandingCrop() {
+            try { localStorage.setItem(STANDING_KEY, JSON.stringify(state.standingCrop)); } catch (e) {}
+        }
+        function loadStandingCrop() {
+            try {
+                const c = JSON.parse(localStorage.getItem(STANDING_KEY));
+                if (c && [c.x, c.y, c.w, c.h].every(v => typeof v === 'number' && isFinite(v)) &&
+                    c.w >= 0.02 && c.h >= 0.02 && c.x >= 0 && c.y >= 0 && c.x + c.w <= 1.0001 && c.y + c.h <= 1.0001) {
+                    state.standingCrop = { x: c.x, y: c.y, w: c.w, h: c.h };
+                }
+            } catch (e) {}
+        }
+
         // --- APP STATE ---
         const state = {
             baseImage: null,
@@ -442,7 +484,9 @@
             panStartX: 0,
             panStartY: 0,
             cropBox: { x: 0.25, y: 0.1, size: 0.5 },
-            isCropToolActive: false
+            standingCrop: { x: 0.1, y: 0.05, w: 0.8, h: 0.9 },
+            isCropToolActive: false,
+            isStandingToolActive: false
         };
 
         const categoryTitles = {
@@ -553,6 +597,7 @@
             setupViewportZoomPan();
             setupCropBoxInteraction();
             setupPanelResizers();
+            setupStandingCropInteraction();
             new ResizeObserver(() => fitCanvas()).observe(canvasViewport);
             renderCategoryParts();
             renderActiveLayersBar();
@@ -670,31 +715,86 @@
             });
 
             // Bulk ZIP Download
-            btnDownloadZip.addEventListener('click', downloadAllPresetsZip);
+            btnDownloadZip.addEventListener('click', () => downloadAllPresetsZip('original'));
+            document.getElementById('btn-download-zip-cropped').addEventListener('click', () => downloadAllPresetsZip('cropped'));
 
             // Reset All Data
             document.getElementById('btn-reset-all').addEventListener('click', async () => {
                 if (await uiConfirm('모든 베이스 이미지, 파츠, 저장된 표정이 삭제됩니다. 계속하시겠습니까?')) {
                     await clearDBStore('assets');
                     await clearDBStore('presets');
-                    try { localStorage.removeItem(CROP_KEY); } catch (e) {}
+                    try { localStorage.removeItem(CROP_KEY); localStorage.removeItem(STANDING_KEY); } catch (e) {}
                     location.reload();
                 }
             });
 
-            // Toggle Crop Framing Overlay Tool
+            // Toggle overlay tools (face box / standing crop) - only one at a time
             const btnToggleCropMode = document.getElementById('btn-toggle-crop-mode');
+            const btnToggleStanding = document.getElementById('btn-toggle-standing-mode');
+            function refreshToolButtons() {
+                [[btnToggleCropMode, state.isCropToolActive, 'bg-blue-600'], [btnToggleStanding, state.isStandingToolActive, 'bg-orange-500']].forEach(([btn, on, color]) => {
+                    btn.classList.toggle(color, on);
+                    btn.classList.toggle('text-white', on);
+                    btn.classList.toggle('bg-slate-200', !on);
+                    btn.classList.toggle('text-slate-800', !on);
+                });
+                updateCropOverlayPosition();
+            }
             btnToggleCropMode.addEventListener('click', () => {
                 state.isCropToolActive = !state.isCropToolActive;
-                if (state.isCropToolActive) {
-                    btnToggleCropMode.classList.add('bg-blue-600', 'text-white');
-                    btnToggleCropMode.classList.remove('bg-slate-200', 'text-slate-800');
+                if (state.isCropToolActive) state.isStandingToolActive = false;
+                refreshToolButtons();
+            });
+            btnToggleStanding.addEventListener('click', () => {
+                state.isStandingToolActive = !state.isStandingToolActive;
+                if (state.isStandingToolActive) state.isCropToolActive = false;
+                refreshToolButtons();
+            });
+        }
+
+        // --- STANDING CROP OVERLAY (free rectangle: move + 4 corner handles) ---
+        function setupStandingCropInteraction() {
+            const ov = document.getElementById('standing-overlay');
+            const MIN = 0.05;
+            let mode = null, sx = 0, sy = 0, start = null;
+            ov.addEventListener('pointerdown', e => {
+                if (e.button !== 0) return;
+                e.stopPropagation();
+                mode = e.target.getAttribute('data-handle') || 'move';
+                sx = e.clientX; sy = e.clientY; start = { ...state.standingCrop };
+                ov.setPointerCapture(e.pointerId);
+                e.preventDefault();
+            });
+            ov.addEventListener('pointermove', e => {
+                if (!mode) return;
+                const r = canvas.getBoundingClientRect();
+                const dx = (e.clientX - sx) / (r.width || 1), dy = (e.clientY - sy) / (r.height || 1);
+                const c = state.standingCrop, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+                if (mode === 'move') {
+                    c.x = clamp(start.x + dx, 0, 1 - start.w);
+                    c.y = clamp(start.y + dy, 0, 1 - start.h);
                 } else {
-                    btnToggleCropMode.classList.remove('bg-blue-600', 'text-white');
-                    btnToggleCropMode.classList.add('bg-slate-200', 'text-slate-800');
+                    if (mode.includes('w')) { c.x = clamp(start.x + dx, 0, start.x + start.w - MIN); c.w = start.x + start.w - c.x; }
+                    if (mode.includes('e')) { c.w = clamp(start.w + dx, MIN, 1 - start.x); }
+                    if (mode.includes('n')) { c.y = clamp(start.y + dy, 0, start.y + start.h - MIN); c.h = start.y + start.h - c.y; }
+                    if (mode.includes('s')) { c.h = clamp(start.h + dy, MIN, 1 - start.y); }
                 }
                 updateCropOverlayPosition();
             });
+            const end = () => { if (mode) { mode = null; saveStandingCrop(); } };
+            ov.addEventListener('pointerup', end);
+            ov.addEventListener('pointercancel', end);
+        }
+
+        function updateStandingOverlay() {
+            if (!canvas) return;
+            const ov = document.getElementById('standing-overlay');
+            const W = canvas.offsetWidth, H = canvas.offsetHeight;
+            if (!state.isStandingToolActive || !canvas.width || !W || !H) { ov.classList.add('hidden'); return; }
+            const c = state.standingCrop;
+            ov.classList.remove('hidden');
+            ov.style.left = `${c.x * W}px`; ov.style.top = `${c.y * H}px`;
+            ov.style.width = `${c.w * W}px`; ov.style.height = `${c.h * H}px`;
         }
 
         // --- PART POSITION OFFSET CONTROLS (D-PAD 1PX MOVE) ---
@@ -849,7 +949,7 @@
 
             // Zero-delay Pointer Drag optimized via rAF
             canvasViewport.addEventListener('pointerdown', (e) => {
-                if (e.target.closest('#crop-overlay')) return;
+                if (e.target.closest('#crop-overlay, #standing-overlay')) return;
                 state.isPanning = true;
                 state.panStartX = e.clientX - state.panX;
                 state.panStartY = e.clientY - state.panY;
@@ -996,6 +1096,8 @@
         }
 
         function updateCropOverlayPosition() {
+            if (!canvas || !cropOverlay) return;
+            updateStandingOverlay();
             if (!state.isCropToolActive || !canvas.width || !canvas.height) {
                 cropOverlay.classList.add('hidden');
                 return;
@@ -1036,6 +1138,7 @@
 
                 state.presets = await getAllDBItems('presets');
                 loadCropBox();
+                loadStandingCrop();
             } catch (err) {
                 console.error('Data loading error:', err);
             }
@@ -1272,6 +1375,7 @@
         }
 
                 function fitCanvas() {
+            if (!canvas || !canvasViewport) return;   // resize can fire before init
             if (canvas.width && canvasViewport.clientWidth) {
                 const s = Math.min((canvasViewport.clientWidth - 32) / canvas.width, (canvasViewport.clientHeight - 32) / canvas.height, 1);
                 canvas.style.width = Math.round(canvas.width * s) + 'px';
@@ -1452,14 +1556,20 @@
         }
 
         // --- BATCH ZIP DOWNLOAD (FULL RESOLUTION) ---
-        async function downloadAllPresetsZip() {
+        async function downloadAllPresetsZip(kind = 'original') {
             if (state.presets.length === 0) {
                 await uiAlert('저장된 표정이 없습니다.');
                 return;
             }
 
+            if (!state.baseImage) {
+                await uiAlert('베이스 이미지가 없어 이미지를 만들 수 없습니다.');
+                return;
+            }
+            const cropped = kind === 'cropped';
+            const baseName = cropped ? 'character_expressions_cropped' : 'character_expressions';
             const zip = new JSZip();
-            const folder = zip.folder('character_expressions');
+            const folder = zip.folder(baseName);
 
             const usedNames = new Set();
             state.presets.forEach(preset => {
@@ -1467,7 +1577,18 @@
                 let fname = safe, n = 2;
                 while (usedNames.has(fname)) fname = `${safe}_${n++}`;
                 usedNames.add(fname);
-                const tempCanvas = generatePresetCanvas(preset, false); // Full resolution image
+                let tempCanvas = generatePresetCanvas(preset, false); // Full resolution image
+                if (cropped) {
+                    const W = tempCanvas.width, H = tempCanvas.height, c = state.standingCrop;
+                    const cx = Math.max(0, Math.min(W - 1, Math.round(c.x * W)));
+                    const cy = Math.max(0, Math.min(H - 1, Math.round(c.y * H)));
+                    const cw = Math.max(1, Math.min(W - cx, Math.round(c.w * W)));
+                    const ch = Math.max(1, Math.min(H - cy, Math.round(c.h * H)));
+                    const out = document.createElement('canvas');
+                    out.width = cw; out.height = ch;
+                    out.getContext('2d').drawImage(tempCanvas, cx, cy, cw, ch, 0, 0, cw, ch);
+                    tempCanvas = out;
+                }
                 const dataUrl = tempCanvas.toDataURL('image/png');
                 const base64Data = dataUrl.replace(/^data:image\/png;base64,/, "");
                 folder.file(`${fname}.png`, base64Data, { base64: true });
@@ -1476,7 +1597,7 @@
             const content = await zip.generateAsync({ type: 'blob' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(content);
-            link.download = 'character_expressions.zip';
+            link.download = baseName + '.zip';
             link.click();
         }
     </script>
